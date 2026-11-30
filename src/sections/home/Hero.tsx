@@ -26,8 +26,9 @@ export default function Hero() {
             style={{ color: v1.ink.body }}
           >
             Packaging is the first conversation between your brand and your
-            customer. We engineer flexible packaging solutions that create
-            impact, protect products and build trust.
+            customer. As South India&apos;s flexible packaging manufacturer, we
+            engineer packaging for spices, snacks, foods, frozen foods and
+            agriculture that creates impact, protects products and builds trust.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-start gap-4 md:mt-10">

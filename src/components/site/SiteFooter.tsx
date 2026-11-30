@@ -57,6 +57,15 @@ export default function SiteFooter() {
               />
             </Link>
 
+            <nav aria-label="Help" className="flex gap-3 text-[10px] font-semibold text-[#0B1B4D] md:text-[11px]">
+              <Link href="/faq" className="hover:text-[#00B140]">
+                FAQ
+              </Link>
+              <Link href="/guides" className="hover:text-[#00B140]">
+                Packaging Guides
+              </Link>
+            </nav>
+
             <p className="text-[9px] leading-tight text-[#6B7585] md:text-right">
               © Trishala Laminates. All Rights Reserved.
             </p>

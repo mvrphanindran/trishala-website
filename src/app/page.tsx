@@ -8,10 +8,10 @@ import IndustriesWeServe from "@/sections/home/IndustriesWeServe";
 import MaterialDiscipline from "@/sections/home/MaterialDiscipline";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Flexible Packaging & Pouch Manufacturer in India | Trishala Laminates",
+  title: "South India's Flexible Packaging & Pouch Manufacturer | Trishala Laminates",
   absoluteTitle: true,
   description:
-    "Flexible packaging manufacturer in Hyderabad, India. Printed laminate rolls, stand-up, zipper and spout pouches, and PE blown film for food, FMCG and agri brands.",
+    "South India's flexible packaging manufacturer, Hyderabad. Printed laminate rolls and pouches for spices, snacks, foods, frozen foods and agriculture brands.",
   path: "/",
 });
 

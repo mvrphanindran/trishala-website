@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { industriesNavigation } from "@/lib/industries-navigation";
+import { guides } from "@/lib/guides";
 import { getPackagingApplicationItems } from "@/lib/packaging-applications-registry";
 import { SITE_URL } from "@/lib/seo";
 
@@ -29,12 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/structures", 0.7),
     page("/sustainable-practices", 0.6),
     page("/contact", 0.8),
+    page("/faq", 0.8),
+    page("/guides", 0.7),
+    ...guides.map((g) => page(`/guides/${g.slug}`, 0.7)),
     ...getPackagingApplicationItems().map((item) =>
       page(`/applications/${item.slug}`, 0.8, "monthly", [item.image]),
     ),
     ...industriesNavigation.map((industry) => page(`/industries/${industry.slug}`, 0.8)),
-    ...industriesNavigation.flatMap((industry) =>
-      industry.segments.map((segment) => page(`/industries/${industry.slug}/${segment.slug}`, 0.6)),
-    ),
+    // Industry sub-pages (/industries/<industry>/<segment>) are left out on
+    // purpose: they're noindex because they near-duplicate each other.
   ];
 }

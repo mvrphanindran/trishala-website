@@ -1,3 +1,4 @@
+import { getApplicationSpecifics } from "@/lib/application-specifics";
 import {
   getPackagingApplicationBySlug,
   getPackagingApplicationItems,
@@ -18,6 +19,9 @@ export type PackagingApplicationContent = {
   packagingBenefits: readonly string[];
   layerStructures: readonly string[];
   suitableFormats: readonly string[];
+  /** What this specific product needs from its pack (unique per page). */
+  focus?: string;
+  keyConsiderations?: readonly string[];
 };
 
 const snackProfile: ApplicationProfile = {
@@ -510,6 +514,8 @@ export function getPackagingApplicationContent(
     packagingBenefits: profile.packagingBenefits,
     layerStructures: profile.layerStructures,
     suitableFormats: profile.suitableFormats,
+    focus: getApplicationSpecifics(application.slug)?.focus,
+    keyConsiderations: getApplicationSpecifics(application.slug)?.considerations,
   };
 }
 

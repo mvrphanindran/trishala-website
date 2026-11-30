@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: ApplicationPageProps): Promis
   return pageMetadata({
     title: `${name} Packaging: Pouches & Laminate Rolls`,
     description: snippet(
-      `${content.intro} Available as ${listText(content.suitableFormats)} from Trishala Laminates, India.`,
+      `${content.focus ?? content.intro} Available as ${listText(content.suitableFormats)} from Trishala Laminates, India.`,
     ),
     path: `/applications/${slug}`,
     image: content.application.image,

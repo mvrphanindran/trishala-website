@@ -34,16 +34,22 @@ export async function generateMetadata({ params }: SegmentPageProps): Promise<Me
   const detail = getIndustryDetail(industry.slug);
   const formats = detail ? listText(detail.recommendedPackagingFormats) : "laminate rolls and pouches";
   const structures = detail ? ` in ${listText(detail.typicalMaterialStructures)} laminates` : "";
-  return pageMetadata({
-    title: `${segment.label} Packaging | ${industry.label}`,
-    description: `Flexible packaging for ${segment.label.toLowerCase()}: ${formats}${structures}, made by Trishala Laminates in Hyderabad, India.`,
-    path: `/industries/${industry.slug}/${segment.slug}`,
-    keywords: [
-      `${segment.label.toLowerCase()} packaging`,
-      `${segment.label.toLowerCase()} pouches`,
-      `${industry.label.toLowerCase()} packaging`,
-    ],
-  });
+  return {
+    ...pageMetadata({
+      title: `${segment.label} Packaging | ${industry.label}`,
+      description: `Flexible packaging for ${segment.label.toLowerCase()}: ${formats}${structures}, made by Trishala Laminates in Hyderabad, India.`,
+      path: `/industries/${industry.slug}/${segment.slug}`,
+      keywords: [
+        `${segment.label.toLowerCase()} packaging`,
+        `${segment.label.toLowerCase()} pouches`,
+        `${industry.label.toLowerCase()} packaging`,
+      ],
+    }),
+    // These sub-pages share most of their text with their siblings (the
+    // industry write-up), so Google was treating them as duplicates. Keep
+    // them for visitors, but let the industry and product pages carry search.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function SegmentPage({ params }: SegmentPageProps) {

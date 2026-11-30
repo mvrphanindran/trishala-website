@@ -73,12 +73,20 @@ export default function PackagingApplicationDetail({
             >
               {content.intro}
             </p>
+            {content.focus ? (
+              <p
+                className="mt-3 max-w-2xl text-base leading-relaxed"
+                style={{ color: v1.ink.body }}
+              >
+                {content.focus}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-8 md:pt-14">
-        <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-4">
           <SpecCard
             title="Packaging Benefits"
             items={content.packagingBenefits}
@@ -91,6 +99,12 @@ export default function PackagingApplicationDetail({
             title="Suitable Packaging Formats"
             items={content.suitableFormats}
           />
+          {content.keyConsiderations?.length ? (
+            <SpecCard
+              title={`Key Considerations for ${content.application.title}`}
+              items={content.keyConsiderations}
+            />
+          ) : null}
         </div>
       </section>
     </div>

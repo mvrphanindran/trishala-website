@@ -34,7 +34,7 @@ export const company = {
 } as const;
 
 export const SITE_DESCRIPTION =
-  "Trishala Laminates is a flexible packaging manufacturer in Hyderabad, India, making printed laminate rolls, laminated pouches, stand-up and zipper pouches, spout pouches and PE blown film for food, FMCG, agriculture, pet food and industrial brands.";
+  "Trishala Laminates is South India's flexible packaging manufacturer, based in Hyderabad, specialising in printed laminate rolls and pouches for spices, snacks, foods, frozen foods and agriculture, plus FMCG, pet food and household brands.";
 
 /** What the company makes and does: used for keywords and structured data. */
 export const coreTopics = [
@@ -79,6 +79,14 @@ export const siteKeywords = [
   "flexible packaging company",
   "flexible packaging India",
   "flexible packaging Hyderabad",
+  "flexible packaging manufacturer South India",
+  "pouch manufacturer South India",
+  "packaging manufacturer Telangana",
+  "flexible packaging Andhra Pradesh",
+  "flexible packaging Bangalore",
+  "flexible packaging Chennai",
+  "spice packaging manufacturer",
+  "frozen food packaging",
   "laminate manufacturer",
   "flexible laminates manufacturer",
   "laminated packaging material",
@@ -162,7 +170,7 @@ export function siteJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "Manufacturer"],
+        "@type": ["Organization", "Manufacturer", "LocalBusiness"],
         "@id": ORG_ID,
         name: SITE_NAME,
         legalName: LEGAL_NAME,
@@ -181,6 +189,18 @@ export function siteJsonLd() {
         email: company.email,
         telephone: company.phone,
         address: postalAddress(company.corporateOffice),
+        // Same company on other platforms, so AI tools can join the dots.
+        sameAs: ["https://www.linkedin.com/company/trishala-laminates"],
+        hasMap: "https://www.google.com/maps/search/?api=1&query=Trishala+Laminates+Pvt+Ltd+Nacharam+Hyderabad",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:30",
+            closes: "18:00",
+          },
+        ],
+        priceRange: "Quote on request",
         location: [
           {
             "@type": "Place",
@@ -203,9 +223,16 @@ export function siteJsonLd() {
             availableLanguage: ["English"],
           },
         ],
-        areaServed: "Worldwide",
+        areaServed: [
+          { "@type": "State", name: "Telangana" },
+          { "@type": "State", name: "Andhra Pradesh" },
+          { "@type": "State", name: "Karnataka" },
+          { "@type": "State", name: "Tamil Nadu" },
+          { "@type": "State", name: "Kerala" },
+          { "@type": "Country", name: "India" },
+        ],
+        slogan: "South India's flexible packaging manufacturer",
         knowsAbout: [...coreTopics],
-        slogan: "This Time, Judge A Book By Its Cover",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Flexible packaging products and services",
@@ -283,4 +310,35 @@ export function listText(items: readonly string[], max = 3): string {
   const list = items.slice(0, max).map((s) => s.trim());
   if (list.length <= 1) return list.join("");
   return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+}
+
+/** FAQPage structured data from visible question/answer pairs. */
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
+/** Article structured data for buyer guides. */
+export function articleJsonLd({ title, description, path, published }: { title: string; description: string; path: string; published: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: `${SITE_URL}${path}`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    datePublished: published,
+    dateModified: published,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    image: `${SITE_URL}${OG_IMAGE.url}`,
+    inLanguage: "en-IN",
+  };
 }
