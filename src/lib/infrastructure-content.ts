@@ -38,11 +38,11 @@ export const infrastructureCapabilities: readonly InfrastructureCapability[] = [
     gallery: [
       {
         src: "/images/capabilities/rotogravure-2.png",
-        caption: "Rotogravure Printing Press - Production Line 1",
+        caption: "Rotogravure Printing Press: Production Line 1",
       },
       {
         src: "/images/capabilities/rotogravure-3.png",
-        caption: "Rotogravure Printing Press - Production Line 2",
+        caption: "Rotogravure Printing Press: Production Line 2",
       },
     ],
     summary:
@@ -148,7 +148,7 @@ export const infrastructureCapabilities: readonly InfrastructureCapability[] = [
 },
     details: [
   { label: "Daily Maximum Capacity", value: "6 MT / Day" },
-  { label: "Film Thickness Range", value: "25–200 Microns" },
+  { label: "Film Thickness Range", value: "25 to 200 Microns" },
 ],
   },
 ] as const;

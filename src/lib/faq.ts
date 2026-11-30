@@ -14,7 +14,7 @@ export const faqGroups: readonly FaqGroup[] = [
     items: [
       {
         q: "What does Trishala Laminates manufacture?",
-        a: "Trishala Laminates is a flexible packaging manufacturer. We make printed laminate rolls (roll stock for form-fill-seal machines), laminated pouches — stand-up, zipper, spout, centre-seal, pillow and gusset pouches — and polyethylene (PE) blown film.",
+        a: "Trishala Laminates is a flexible packaging manufacturer. We make printed laminate rolls (roll stock for form-fill-seal machines), laminated pouches (stand-up, zipper, spout, centre-seal, pillow and gusset pouches) and polyethylene (PE) blown film.",
       },
       {
         q: "Where is Trishala Laminates located?",
@@ -30,7 +30,7 @@ export const faqGroups: readonly FaqGroup[] = [
       },
       {
         q: "Does Trishala supply across South India?",
-        a: "Yes. From our manufacturing unit in Telangana we supply flexible packaging to brands across South India — Telangana, Andhra Pradesh, Karnataka, Tamil Nadu and Kerala — as well as the rest of India.",
+        a: "Yes. From our manufacturing unit in Telangana we supply flexible packaging to brands across South India (Telangana, Andhra Pradesh, Karnataka, Tamil Nadu and Kerala) as well as the rest of India.",
       },
     ],
   },
@@ -59,7 +59,7 @@ export const faqGroups: readonly FaqGroup[] = [
       },
       {
         q: "Which laminate structures does Trishala produce?",
-        a: "Common structures include PET/PE, BOPP/PE, PET/MET PET/PE, BOPP/MET BOPP/PE and PET/ALU foil/PE. The right one depends on how much moisture, oxygen and light protection your product needs — see our guide on choosing a laminate structure.",
+        a: "Common structures include PET/PE, BOPP/PE, PET/MET PET/PE, BOPP/MET BOPP/PE and PET/ALU foil/PE. The right one depends on how much moisture, oxygen and light protection your product needs. See our guide on choosing a laminate structure.",
       },
       {
         q: "How does Trishala check quality?",
@@ -79,7 +79,7 @@ export const faqGroups: readonly FaqGroup[] = [
         a: "Our minimum order quantity starts from 350 kg. Beyond that, the exact minimum depends on the pack size, number of print colours, laminate structure and format (roll or pouch). Share your requirement with us for a specific quote.",
       },
       {
-        q: "Which packaging format should I choose — rolls or pouches?",
+        q: "Which packaging format should I choose: rolls or pouches?",
         a: "Laminate rolls suit brands with their own form-fill-seal packing machines and high volumes; ready-made pouches suit brands that fill manually or want premium formats like stand-up zipper pouches. Our guide on stand-up versus pillow pouches explains the trade-offs.",
       },
       {

@@ -23,7 +23,7 @@ export default function FaqPage() {
       <PageIntro
         label="FAQ"
         title="Frequently Asked Questions"
-        description="Everything buyers usually ask about Trishala Laminates — our products, capabilities, quality checks and how to order."
+        description="Everything buyers usually ask about Trishala Laminates: our products, capabilities, quality checks and how to order."
       />
 
       <div className="mx-auto max-w-[980px] px-5 pb-20 md:px-8 md:pb-28">

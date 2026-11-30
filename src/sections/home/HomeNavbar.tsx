@@ -76,6 +76,13 @@ export default function HomeNavbar() {
           >
             Contact
           </Link>
+          <Link
+            href="/faq"
+            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            style={{ color: v1.ink.navy }}
+          >
+            FAQ
+          </Link>
         </nav>
 
         <div className="flex items-center justify-self-end gap-3 lg:justify-self-end">
@@ -163,6 +170,16 @@ export default function HomeNavbar() {
                 onClick={() => setMobileOpen(false)}
               >
                 Contact
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/faq"
+                className="block py-2.5 text-[15px] font-medium transition-colors hover:text-[#00B140]"
+                style={{ color: v1.ink.navy }}
+                onClick={() => setMobileOpen(false)}
+              >
+                FAQ
               </Link>
             </li>
             <li className="pt-2">

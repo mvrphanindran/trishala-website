@@ -21,7 +21,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     focus:
       "Almonds are rich in natural oils that turn rancid with exposure to oxygen and light, so almond packs prioritise a strong oxygen barrier and light protection to keep the nutty flavour fresh.",
     considerations: [
-      "Oxygen and light barrier (metallised or foil laminates) for a typical 6–12 month shelf life",
+      "Oxygen and light barrier (metallised or foil laminates) for a typical 6 to 12 month shelf life",
       "Puncture resistance against pointed kernels",
       "Resealable zipper for repeated household use",
     ],
@@ -30,7 +30,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     focus:
       "Cashews are brittle and their oils go stale quickly in air, so cashew packs combine an oxygen barrier with nitrogen-flush-ready seals that cushion kernels and limit breakage.",
     considerations: [
-      "Nitrogen-flush seals, typically targeting residual oxygen below 2–3%",
+      "Nitrogen-flush seals, typically targeting residual oxygen below 2 to 3%",
       "Premium gloss print for graded cashews (such as W180 to W320)",
       "Moisture barrier to keep kernels crisp",
     ],
@@ -88,7 +88,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     considerations: [
       "Transparent window or clear laminate to show grain quality",
       "Strong seals against pests and spillage",
-      "High drop strength for 1–5 kg family packs (typically 120–160 micron laminates)",
+      "High drop strength for 1 to 5 kg family packs (typically 120 to 160 micron laminates)",
     ],
   },
   sugars: {
@@ -105,7 +105,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
       "Premium rice such as basmati is sold on grain length and aroma, so rice packs balance aroma retention with strong visual presentation, from small retail pouches to larger bags.",
     considerations: [
       "Aroma retention for basmati and premium varieties",
-      "Handle and gusset options for 5–10 kg packs",
+      "Handle and gusset options for 5 to 10 kg packs",
       "Clear window to display grain length and quality",
     ],
   },
@@ -115,8 +115,8 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     focus:
       "Potato chips are fragile and oily, and are packed with nitrogen to cushion them; metallised laminates block the light and oxygen that make chips go stale.",
     considerations: [
-      "Nitrogen-flush pillow packs, typically holding residual oxygen below 2–3%",
-      "Metallised layer to block light and oxygen for a typical 3–6 month shelf life",
+      "Nitrogen-flush pillow packs, typically holding residual oxygen below 2 to 3%",
+      "Metallised layer to block light and oxygen for a typical 3 to 6 month shelf life",
       "Grease resistance against frying oil",
     ],
   },
@@ -144,7 +144,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     focus:
       "Ketchup is acidic and liquid, so its pouches and sachets need acid-resistant sealants and leak-proof seals, often in spouted or single-serve formats.",
     considerations: [
-      "Acid-resistant sealant (ketchup is typically around pH 3.5–4)",
+      "Acid-resistant sealant (ketchup is typically around pH 3.5 to 4)",
       "Leak-proof seals for liquid fills",
       "Spout pouches and single-serve sachets",
     ],
@@ -173,7 +173,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
     focus:
       "Blended masalas lose their volatile aroma soon after grinding, so masala packs focus on aroma barrier and freshness from factory to kitchen.",
     considerations: [
-      "Aroma barrier for a typical 12–18 month shelf life in metallised or foil packs",
+      "Aroma barrier for a typical 12 to 18 month shelf life in metallised or foil packs",
       "Zipper packs for repeated use",
       "Distinct print to tell many blends apart on the shelf",
     ],
@@ -194,7 +194,7 @@ export const applicationSpecifics: Record<string, ApplicationSpecifics> = {
       "Ready idli and dosa batters are wet, chilled and keep fermenting, so batter packs must be leak-proof, cope with gas build-up and stay strong in refrigerated storage.",
     considerations: [
       "Leak-proof seals for wet batter",
-      "Laminates that stay tough in chilled storage (typically 0–5 °C)",
+      "Laminates that stay tough in chilled storage (typically 0 to 5 °C)",
       "Strength to cope with gas from ongoing fermentation",
     ],
   },

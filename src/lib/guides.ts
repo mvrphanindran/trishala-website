@@ -37,7 +37,7 @@ export const guides: readonly Guide[] = [
         heading: "Why spice packaging is different",
         bullets: [
           "Aroma lives in volatile oils that escape through weak films, so spices lose their strength on the shelf.",
-          "Light fades natural colour — especially the red of chilli and the yellow of turmeric.",
+          "Light fades natural colour, especially the red of chilli and the yellow of turmeric.",
           "Moisture makes powders lump and can lead to mould.",
           "Fine powder gets into the seal area during filling, which can weaken seals if the sealant layer isn't chosen well.",
           "Pungent oils in chilli and some masalas can work through low-quality laminates and affect the print.",
@@ -51,8 +51,8 @@ export const guides: readonly Guide[] = [
         table: {
           headers: ["Structure", "Barrier level", "Best for"],
           rows: [
-            ["PET / MET PET / PE", "High — metallised layer blocks light and oxygen", "Most spice and masala powders; typically 12–18 months shelf life"],
-            ["PET / ALU foil / PE", "Highest — near-total light, oxygen and moisture barrier", "Premium blends, exports and 18+ month shelf life"],
+            ["PET / MET PET / PE", "High: metallised layer blocks light and oxygen", "Most spice and masala powders; typically 12 to 18 months shelf life"],
+            ["PET / ALU foil / PE", "Highest: near-total light, oxygen and moisture barrier", "Premium blends, exports and 18+ month shelf life"],
             ["PET / PE (transparent)", "Moderate", "Whole spices or short shelf life (often 6 months or less) where buyers want to see the product"],
           ],
         },
@@ -62,9 +62,9 @@ export const guides: readonly Guide[] = [
         table: {
           headers: ["Pack size", "Typical total thickness"],
           rows: [
-            ["Sachets (5–50 g)", "45–70 microns"],
-            ["Retail pouches (100 g–1 kg)", "80–120 microns"],
-            ["Bulk packs (1–5 kg)", "120–160 microns"],
+            ["Sachets (5 to 50 g)", "45 to 70 microns"],
+            ["Retail pouches (100 g to 1 kg)", "80 to 120 microns"],
+            ["Bulk packs (1 to 5 kg)", "120 to 160 microns"],
           ],
         },
         note:
@@ -73,9 +73,9 @@ export const guides: readonly Guide[] = [
       {
         heading: "Choosing the format",
         bullets: [
-          "Laminate rolls — for brands with automatic form-fill-seal machines making sachets and pillow packs at high speed.",
-          "Sachets and pillow pouches — the lowest cost per pack, ideal for small, single-use quantities.",
-          "Stand-up zipper pouches — premium shelf presence and resealable, so the spice stays fresh after opening.",
+          "Laminate rolls: for brands with automatic form-fill-seal machines making sachets and pillow packs at high speed.",
+          "Sachets and pillow pouches: the lowest cost per pack, ideal for small, single-use quantities.",
+          "Stand-up zipper pouches: premium shelf presence and resealable, so the spice stays fresh after opening.",
         ],
       },
       {
@@ -86,7 +86,7 @@ export const guides: readonly Guide[] = [
           "Consistent print colour across batches, so your brand looks the same on every pack.",
           "Whether the pack needs a zipper or tear-notch for repeated use.",
           "Machine compatibility if you are buying rolls for your own packing line.",
-          "Food-grade materials and inks under the FSSAI (Packaging) Regulations, 2018 — ask for overall migration test reports as per IS 9845.",
+          "Food-grade materials and inks under the FSSAI (Packaging) Regulations, 2018. Ask for overall migration test reports as per IS 9845.",
           "Your Extended Producer Responsibility (EPR) registration as a brand owner under the Plastic Waste Management Rules.",
         ],
       },
@@ -108,10 +108,10 @@ export const guides: readonly Guide[] = [
     slug: "stand-up-vs-pillow-pouches",
     title: "Stand-Up Pouch vs Pillow Pouch: Which Should You Choose?",
     description:
-      "Compare stand-up pouches and pillow pouches on cost, shelf presence, resealability, packing machines and typical products — and learn when each format makes sense.",
+      "Compare stand-up pouches and pillow pouches on cost, shelf presence, resealability, packing machines and typical products, and learn when each format makes sense.",
     published: "2026-11-30",
     intro:
-      "Stand-up pouches and pillow pouches are the two most common flexible packaging formats. They protect the product equally well when made from the same laminate — the real differences are cost, how the pack is filled and how it looks on the shelf.",
+      "Stand-up pouches and pillow pouches are the two most common flexible packaging formats. They protect the product equally well when made from the same laminate. The real differences are cost, how the pack is filled and how it looks on the shelf.",
     sections: [
       {
         heading: "What each format is",
@@ -131,7 +131,7 @@ export const guides: readonly Guide[] = [
             ["Packing", "Formed from rolls on high-speed machines", "Pre-made pouches, filled manually or on pouch fillers"],
             ["Typical products", "Chips, namkeen, noodles, sachets", "Dry fruits, coffee, pet food, premium spices"],
             ["Typical pack sizes", "5 g sachets to about 1 kg", "50 g to about 2 kg"],
-            ["Typical laminate thickness", "45–100 microns", "80–150 microns"],
+            ["Typical laminate thickness", "45 to 100 microns", "80 to 150 microns"],
             ["How it is priced", "Usually per kg of laminate roll", "Usually per pouch"],
           ],
         },
@@ -155,9 +155,9 @@ export const guides: readonly Guide[] = [
       {
         heading: "Other formats worth knowing",
         bullets: [
-          "Centre-seal pouches — a pillow pouch with the back seal down the middle, very common for snacks and staples.",
-          "Gusset pouches — side gussets add volume for bulky products like tea, coffee and flour.",
-          "Spout pouches — for liquids and refills such as handwash, dish-wash liquid and sauces.",
+          "Centre-seal pouches: a pillow pouch with the back seal down the middle, very common for snacks and staples.",
+          "Gusset pouches: side gussets add volume for bulky products like tea, coffee and flour.",
+          "Spout pouches: for liquids and refills such as handwash, dish-wash liquid and sauces.",
         ],
       },
       {
@@ -178,17 +178,17 @@ export const guides: readonly Guide[] = [
     slug: "choosing-laminate-structure",
     title: "How to Choose the Right Laminate Structure for Your Product",
     description:
-      "Understand multilayer laminates — the print, barrier and sealant layers — and compare PET/PE, BOPP/PE, PET/MET PET/PE and PET/ALU foil/PE to pick the right structure for your product.",
+      "Understand multilayer laminates (the print, barrier and sealant layers) and compare PET/PE, BOPP/PE, PET/MET PET/PE and PET/ALU foil/PE to pick the right structure for your product.",
     published: "2026-11-30",
     intro:
-      "Flexible packaging is rarely a single film. It is a laminate: two or three films bonded together, each doing a different job. Choosing the right combination is the biggest factor in how long your product stays fresh — and in what the pack costs.",
+      "Flexible packaging is rarely a single film. It is a laminate: two or three films bonded together, each doing a different job. Choosing the right combination is the biggest factor in how long your product stays fresh, and in what the pack costs.",
     sections: [
       {
         heading: "The three layers and what they do",
         bullets: [
-          "Outer (print) layer — usually PET or BOPP. Carries the printed artwork, gives stiffness and gloss, and protects the print from scuffing.",
-          "Barrier (middle) layer — metallised PET or BOPP, or aluminium foil. Blocks oxygen, moisture, light and aroma loss.",
-          "Inner (sealant) layer — usually polyethylene (PE). Forms the heat seals and is the only layer that touches the product.",
+          "Outer (print) layer: usually PET or BOPP. Carries the printed artwork, gives stiffness and gloss, and protects the print from scuffing.",
+          "Barrier (middle) layer: metallised PET or BOPP, or aluminium foil. Blocks oxygen, moisture, light and aroma loss.",
+          "Inner (sealant) layer: usually polyethylene (PE). Forms the heat seals and is the only layer that touches the product.",
         ],
       },
       {
@@ -196,32 +196,32 @@ export const guides: readonly Guide[] = [
         table: {
           headers: ["Structure", "Typical OTR (cc/m²/day)", "Typical WVTR (g/m²/day)", "Typical uses"],
           rows: [
-            ["PET / PE", "100–120", "3–5", "Rice, pulses, sugar and products shown through the pack"],
-            ["BOPP / PE", "1,000–2,000", "3–5", "Everyday staples and dry foods with short shelf life"],
-            ["PET / MET PET / PE", "0.5–2", "0.5–1", "Spices, tea, coffee, nuts and snacks"],
-            ["BOPP / MET BOPP / PE", "20–100", "0.2–0.5", "Chips and extruded snacks"],
+            ["PET / PE", "100 to 120", "3 to 5", "Rice, pulses, sugar and products shown through the pack"],
+            ["BOPP / PE", "1,000 to 2,000", "3 to 5", "Everyday staples and dry foods with short shelf life"],
+            ["PET / MET PET / PE", "0.5 to 2", "0.5 to 1", "Spices, tea, coffee, nuts and snacks"],
+            ["BOPP / MET BOPP / PE", "20 to 100", "0.2 to 0.5", "Chips and extruded snacks"],
             ["PET / ALU foil / PE", "Below 0.1", "Below 0.1", "Premium coffee, long shelf life and sensitive products"],
           ],
         },
         note:
-          "OTR is the oxygen transmission rate and WVTR the water vapour transmission rate — lower numbers mean better protection. Figures are typical industry values for common film grades, measured as per ASTM D3985 (OTR, 23 °C) and ASTM F1249 (WVTR, 38 °C / 90% RH); actual values depend on film grade, thickness and metallisation quality.",
+          "OTR is the oxygen transmission rate and WVTR the water vapour transmission rate. Lower numbers mean better protection. Figures are typical industry values for common film grades, measured as per ASTM D3985 (OTR, 23 °C) and ASTM F1249 (WVTR, 38 °C / 90% RH); actual values depend on film grade, thickness and metallisation quality.",
       },
       {
         heading: "Typical thickness by pack size",
         table: {
           headers: ["Pack type", "Typical total thickness"],
           rows: [
-            ["Sachets (5–50 g)", "45–70 microns"],
-            ["Retail pouches (100 g–1 kg)", "80–120 microns"],
-            ["Family packs (1–5 kg)", "120–160 microns"],
-            ["Heavy-duty bags (5 kg and above)", "150–200+ microns"],
+            ["Sachets (5 to 50 g)", "45 to 70 microns"],
+            ["Retail pouches (100 g to 1 kg)", "80 to 120 microns"],
+            ["Family packs (1 to 5 kg)", "120 to 160 microns"],
+            ["Heavy-duty bags (5 kg and above)", "150 to 200+ microns"],
           ],
         },
       },
       {
         heading: "Questions that decide the structure",
         bullets: [
-          "What spoils the product first — moisture, oxygen, light or loss of aroma?",
+          "What spoils the product first: moisture, oxygen, light or loss of aroma?",
           "What shelf life do you need?",
           "Is the product oily, acidic or chemically aggressive (sauces, detergents, agrochemicals)?",
           "Will it be packed on a high-speed form-fill-seal machine, or filled into pre-made pouches?",
@@ -232,7 +232,7 @@ export const guides: readonly Guide[] = [
       {
         heading: "Cost vs protection",
         paragraphs: [
-          "Higher barrier means higher cost. The right structure is the most economical one that still protects the product for its full shelf life — over-specifying wastes money, and under-specifying leads to stale products and returns.",
+          "Higher barrier means higher cost. The right structure is the most economical one that still protects the product for its full shelf life. Over-specifying wastes money, and under-specifying leads to stale products and returns.",
         ],
       },
       {

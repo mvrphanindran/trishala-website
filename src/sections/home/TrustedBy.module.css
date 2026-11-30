@@ -1,88 +1,95 @@
 .band {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7f5 100%);
   border-top: 1px solid #ebeef2;
-}
-
-.rows {
-  display: grid;
-  gap: 18px;
-  margin-top: 36px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.track {
-  display: flex;
-  width: max-content;
-  gap: 18px;
-  animation: scroll 46s linear infinite;
-}
-
-.reverse {
-  animation-direction: reverse;
-  animation-duration: 52s;
-}
-
-.rows:hover .track {
-  animation-play-state: paused;
-}
-
-.tile {
-  position: relative;
-  flex: none;
-  width: 184px;
-  height: 96px;
-  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(11, 27, 77, 0.05), 0 8px 24px rgba(11, 27, 77, 0.06);
-  border: 1px solid rgba(235, 238, 242, 0.9);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.tile:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(11, 27, 77, 0.06), 0 14px 32px rgba(0, 177, 64, 0.14);
+/* Hairline grid: 1px gaps over a light background draw the dividers. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #e6eae8;
+  border: 1px solid #e6eae8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  aspect-ratio: 16 / 9;
+  transition: background-color 0.35s ease;
 }
 
 .logo {
   position: absolute;
-  inset: 16px 20px;
+  inset: 22% 18%;
+  transition: filter 0.35s ease, opacity 0.35s ease;
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 640px) {
-  .tile {
-    width: 140px;
-    height: 76px;
-    border-radius: 14px;
-  }
+/* Quiet monochrome wall on desktop; full colour on hover. Touch screens keep colour. */
+@media (hover: hover) and (pointer: fine) {
   .logo {
-    inset: 12px 14px;
+    filter: grayscale(1);
+    opacity: 0.62;
+  }
+  .cell:hover {
+    background: #fbfcfb;
+  }
+  .cell:hover .logo {
+    filter: none;
+    opacity: 1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rows {
-    -webkit-mask-image: none;
-    mask-image: none;
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+  background: #0b1b4d;
+  color: #fff;
+}
+
+.cta:hover {
+  background: #102766;
+}
+
+.ctaTitle {
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ctaLink {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #7dc900;
+}
+
+@media (min-width: 768px) {
+  .ctaTitle {
+    font-size: 14px;
   }
-  .track {
-    animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: auto;
+  .ctaLink {
+    font-size: 12px;
   }
-  .dup {
-    display: none;
+}
+
+@media (min-width: 1024px) {
+  .ctaTitle {
+    font-size: 16px;
   }
 }

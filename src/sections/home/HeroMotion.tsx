@@ -18,7 +18,7 @@ const PROCESS = [
   {
     id: "extrude",
     word: "Extrude.",
-    caption: "In-house PE blown film, up to 1600 mm wide and 25–200 microns.",
+    caption: "In-house PE blown film, up to 1600 mm wide and 25 to 200 microns.",
     src: "/images/capabilities/blown-film.jpg",
     alt: "Polyethylene blown film extrusion line",
     aspect: "1 / 1",
