@@ -4,9 +4,9 @@ import PageShell from "@/components/site/PageShell";
 import PackagingSolutionsPageContent from "@/sections/packaging/PackagingSolutionsPageContent";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Packaging Solutions: Laminate Rolls & Pouches",
+  title: "Flexible Packaging Solutions: Pouches & Laminate Rolls by Industry",
   description:
-    "Flexible packaging for snacks, spices, tea, coffee, nuts, grains, pet food, fertilizers, detergents and more, as printed laminate rolls, stand-up, zipper and spout pouches.",
+    "Printed pouches and laminate rolls for spices, snacks, foods, frozen foods and agri brands. Made in Hyderabad for South India. MOQ from 350 kg. Get a quote.",
   path: "/packaging-solutions",
   keywords: ["printed laminate rolls", "stand up pouches", "zipper pouches", "spout pouches", "food packaging pouches", "packaging covers"],
 });

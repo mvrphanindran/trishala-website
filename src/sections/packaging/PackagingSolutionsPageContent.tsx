@@ -1,3 +1,4 @@
+import Link from "next/link";
 import IndustriesShowcase from "@/components/industries/IndustriesShowcase";
 import { v1 } from "@/lib/v1-tokens";
 
@@ -24,15 +25,22 @@ export default function PackagingSolutionsPageContent() {
           className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.04em]"
           style={{ color: v1.ink.navy }}
         >
-          Solutions
+          Flexible Packaging Solutions
         </h1>
         <p
           className="mt-5 max-w-3xl text-base leading-relaxed md:text-lg"
           style={{ color: v1.ink.body }}
         >
-          Flexible packaging solutions engineered for product protection,
+          Printed laminate rolls and pouches engineered for product protection,
           operational efficiency, shelf appeal, and market performance.
         </p>
+        <Link
+          href="/printed-laminate-rolls"
+          className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+          style={{ background: v1.green.primary, boxShadow: v1.shadow.card }}
+        >
+          Printed laminate rolls: specs &amp; structures →
+        </Link>
       </section>
 
       <section id="industries-we-serve" className="bg-white py-8 md:py-10 lg:py-12">

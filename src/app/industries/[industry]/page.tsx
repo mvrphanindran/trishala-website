@@ -158,10 +158,9 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
   if (!industry) return {};
   const detail = getIndustryDetail(slug);
   return pageMetadata({
-    title: `${industry.label} Packaging Solutions`,
+    title: `${industry.label} Packaging Manufacturer: Pouches & Laminate Rolls`,
     description: snippet(
-      detail?.overview ??
-        `Flexible packaging for ${industry.label}: ${listText(industry.segments.map((s) => s.label), 4)}.`,
+      `${industry.label} packaging from Trishala Laminates, Hyderabad: printed pouches and laminate rolls for ${listText(industry.segments.map((s) => s.label.toLowerCase()), 3)}. MOQ from 350 kg. Get a quote.`,
     ),
     path: `/industries/${slug}`,
     image: getIndustryImage(slug) ?? undefined,

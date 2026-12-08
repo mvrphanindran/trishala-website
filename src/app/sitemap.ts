@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1, "weekly"),
     page("/packaging-solutions", 0.9, "weekly"),
+    page("/printed-laminate-rolls", 0.9),
     page("/about", 0.9),
     page("/industries", 0.9),
     page("/infrastructure", 0.8),

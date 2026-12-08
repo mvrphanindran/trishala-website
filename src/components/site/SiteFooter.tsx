@@ -58,6 +58,9 @@ export default function SiteFooter() {
             </Link>
 
             <nav aria-label="Help" className="flex gap-3 text-[10px] font-semibold text-[#0B1B4D] md:text-[11px]">
+              <Link href="/printed-laminate-rolls" className="hover:text-[#00B140]">
+                Laminate Rolls
+              </Link>
               <Link href="/faq" className="hover:text-[#00B140]">
                 FAQ
               </Link>
