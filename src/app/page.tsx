@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/site/PageShell";
 import CompanyHighlights from "@/sections/home/CompanyHighlights";
 import Hero from "@/sections/home/Hero";
+import TrustedBy from "@/sections/home/TrustedBy";
 import PackagingSolutionsCarousel from "@/sections/home/PackagingSolutionsCarousel";
 import IndustriesWeServe from "@/sections/home/IndustriesWeServe";
 import MaterialDiscipline from "@/sections/home/MaterialDiscipline";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <MaterialDiscipline />
       <IndustriesWeServe />
       <PackagingSolutionsCarousel />
+      <TrustedBy />
     </PageShell>
   );
 }

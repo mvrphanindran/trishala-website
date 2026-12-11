@@ -1,7 +1,6 @@
 import { v1, siteFont } from "@/lib/v1-tokens";
 import HomeNavbar from "@/sections/home/HomeNavbar";
 import SiteFooter from "@/components/site/SiteFooter";
-import TrustedBy from "@/sections/home/TrustedBy";
 
 type PageShellProps = {
   children: React.ReactNode;
@@ -20,7 +19,6 @@ export default function PageShell({ children, warm = false }: PageShellProps) {
     >
       <HomeNavbar />
       <main className="flex-1 pt-[72px] lg:pt-[80px]">{children}</main>
-      <TrustedBy />
       <SiteFooter />
     </div>
   );

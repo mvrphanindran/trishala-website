@@ -30,7 +30,7 @@ const clients = [
   ["1-africa-industries", "1 Africa Industries Limited"],
 ] as const;
 
-/** Shown above the footer on every page: trust signal wherever a visitor lands. */
+/** Our Clients: last section of the homepage, just above the footer. */
 export default function TrustedBy() {
   return (
     <section className={`${styles.band} py-14 md:py-20`} aria-labelledby="trusted-by-title">
