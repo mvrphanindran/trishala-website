@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { employees } from "@/data/employees";
 import { v1 } from "@/lib/v1-tokens";
 
 const manufacturingAddress = ["Tuniki Bollaram,", "Telangana 502279"] as const;
 const officialPhone = "+91 9391002657";
 const officialEmail = "naman@trishalalaminates.in";
+const directors = employees.filter((e) => e.designation === "Director");
 
 export default function SiteFooter() {
   return (
     <footer className="bg-white">
       <div className="relative mx-auto max-w-[1380px] px-5 py-2 md:px-8 md:py-2.5">
-        <div className="grid gap-2.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.85fr)_auto] md:items-start md:gap-5">
+        <div className="grid gap-2.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.85fr)_auto] md:items-start md:gap-5">
           <div className="min-w-0 text-[10px] leading-snug text-[#3D4A5C] md:text-[11px]">
             <p className="text-[9px] font-bold uppercase tracking-[0.22em]" style={{ color: v1.green.primary }}>
               Corporate Office
@@ -40,6 +42,29 @@ export default function SiteFooter() {
                 </span>
               ))}
             </address>
+          </div>
+
+          <div className="min-w-0 text-[10px] leading-snug text-[#3D4A5C] md:text-[11px]">
+            <p className="text-[9px] font-bold uppercase tracking-[0.22em]" style={{ color: v1.green.primary }}>
+              Directors
+            </p>
+            <ul className="mt-0.5 flex flex-wrap gap-x-6 gap-y-1">
+              {directors.map((d) => (
+                <li key={d.slug}>
+                  <Link
+                    href={`/card/${d.slug}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="group block hover:text-[#00B140]"
+                    aria-label={`${d.name}, ${d.designation}: open digital business card`}
+                  >
+                    <span className="block font-semibold text-[#0B1B4D] group-hover:text-[#00B140]">{d.name}</span>
+                    <span className="block text-[#6B7585]">{d.designation}</span>
+                    <span className="block">{d.phone}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex min-w-0 flex-col items-start gap-1 md:items-end md:justify-self-end">
