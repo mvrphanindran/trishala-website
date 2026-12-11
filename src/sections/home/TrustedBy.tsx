@@ -3,20 +3,26 @@ import Link from "next/link";
 import { v1 } from "@/lib/v1-tokens";
 import styles from "./TrustedBy.module.css";
 
-/** Client logos, taken from the company brochure (Haldiram's excluded on request). */
+/** Client logos, taken from the company brochure (Haldiram's excluded on request; six more added from the Dec 2026 brochure). */
 const clients = [
   ["itc", "ITC Limited"],
   ["wipro", "Wipro"],
   ["awl-agri-business", "AWL Agri Business"],
+  ["coromandel", "Coromandel International"],
   ["rallis-india", "Rallis India (A Tata Enterprise)"],
   ["kaveri-seeds", "Kaveri Seeds"],
   ["nagarjuna-nacl", "Nagarjuna NACL"],
   ["id-fresh", "iD Fresh"],
+  ["24-mantra-organic", "24 Mantra Organic"],
+  ["heera", "Heera"],
   ["pran", "PRAN"],
+  ["nirapara", "Nirapara"],
   ["g-pulla-reddy", "G. Pulla Reddy"],
   ["bharat-masala", "Bharat Masala"],
   ["modern-kitchens", "Modern Kitchens"],
   ["prabhuji", "Prabhuji Pure Food"],
+  ["roxy", "Roxy Roller Flour Mills"],
+  ["supreme-harvest", "Supreme Harvest"],
   ["tasty-gold", "Tasty Gold"],
   ["vijetha", "Vijetha"],
   ["noice", "NO!CE"],
