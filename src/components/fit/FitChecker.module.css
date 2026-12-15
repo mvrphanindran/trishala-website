@@ -252,3 +252,126 @@
   color: #7dc900;
   font-weight: 700;
 }
+
+.minNote {
+  margin-top: 14px;
+  display: inline-block;
+  border-radius: 14px;
+  background: #ecf9f0;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #0b1b4d;
+}
+.minNote strong {
+  color: #00873a;
+}
+
+.qtyLow,
+.qtyLow:focus {
+  color: #c0392b;
+  background: rgba(214, 69, 69, 0.08);
+  border-bottom-color: #d64545;
+}
+.minNoteLow {
+  background: #fdeeee;
+  color: #8a1f1f;
+}
+.minNoteLow strong {
+  color: #c0392b;
+}
+.minNoteCalc {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---- Site-styled menu for the blanks (replaces the native dropdown) ---- */
+button.blankText {
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: inherit;
+  line-height: inherit;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.blank:focus-within .blankText {
+  outline: none;
+}
+.blankText:focus-visible {
+  outline: 2px solid rgba(0, 177, 64, 0.5);
+  outline-offset: 3px;
+}
+.blankOpen {
+  background: rgba(0, 177, 64, 0.1) !important;
+  border-bottom-color: #00b140 !important;
+}
+.caret {
+  transition: transform 0.2s ease;
+}
+.blankOpen .caret {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid #e6eae8;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(11, 27, 77, 0.06), 0 18px 44px rgba(11, 27, 77, 0.16);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: #0b1b4d;
+  white-space: normal;
+  animation: menuIn 0.14s ease-out;
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.optionActive {
+  background: rgba(0, 177, 64, 0.08);
+}
+.optionSelected {
+  color: #00873a;
+  font-weight: 700;
+}
+.check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #00b140;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+  .caret {
+    transition: none;
+  }
+}
+
+.menu { display: block; }
+.option { width: 100%; }

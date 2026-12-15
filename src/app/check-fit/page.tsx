@@ -5,9 +5,9 @@ import PageShell from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Can We Make Your Packaging? Instant Requirement Check",
+  title: "Check Your Order Against Our Minimum Order Quantity (350 kg)",
   description:
-    "Tell us your product, pack format, size, colours and quantity and see instantly whether Trishala Laminates can make it. MOQ from 350 kg.",
+    "Enter your pouch or roll size and see the minimum number of pieces that makes up our 350 kg minimum order, then send your requirement to Trishala Laminates.",
   path: "/check-fit",
 });
 
@@ -15,9 +15,9 @@ export default function CheckFitPage() {
   return (
     <PageShell warm>
       <PageIntro
-        label="Requirement Check"
-        title="Can Trishala Make Your Packaging?"
-        description="Complete the sentence below. You'll see straight away whether it's a fit, then send it to our team in one tap."
+        label="Minimum Order Check"
+        title="Check If Your Order Meets Our Minimum Order Quantity"
+        description="Choose your pack size in the sentence below and we show the minimum number of pieces that adds up to 350 kg, then send your requirement to our team in one tap."
       />
       <div className="px-5 pb-20 md:px-8 md:pb-28">
         <FitChecker />
