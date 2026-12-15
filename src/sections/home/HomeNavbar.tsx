@@ -88,10 +88,10 @@ export default function HomeNavbar() {
         <div className="flex flex-none items-center justify-self-end gap-1.5 sm:gap-3 lg:justify-self-end">
           <Link
             href="/check-moq"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[12.5px] font-bold sm:px-3.5 sm:text-[13px] lg:px-3 xl:px-4 text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px xl:text-[14px]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-[13px] font-bold leading-none text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px sm:px-4 sm:text-[14px] lg:px-4 xl:gap-2 xl:px-5 xl:py-3 xl:text-[15px]"
             style={{ background: v1.green.primary }}
           >
-            <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>
             Check MOQ
