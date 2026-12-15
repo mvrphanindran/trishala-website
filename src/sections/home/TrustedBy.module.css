@@ -93,3 +93,9 @@
     font-size: 16px;
   }
 }
+
+/* 22 logos + this tile spanning two cells = a full 6 x 4 (desktop) / 3 x 8 (phone) grid. */
+.ctaCell {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}

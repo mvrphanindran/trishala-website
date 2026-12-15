@@ -5,7 +5,6 @@ import styles from "./TrustedBy.module.css";
 
 /** Client logos, taken from the company brochure (Haldiram's excluded on request; six more added from the Dec 2026 brochure). */
 const clients = [
-  ["itc", "ITC Limited"],
   ["wipro", "Wipro"],
   ["awl-agri-business", "AWL Agri Business"],
   ["coromandel", "Coromandel International"],
@@ -61,7 +60,7 @@ export default function TrustedBy() {
               </span>
             </li>
           ))}
-          <li className={styles.cell}>
+          <li className={`${styles.cell} ${styles.ctaCell}`}>
             <Link href="/contact" className={`${styles.cta} absolute inset-0 flex items-center justify-center`}>
               <span className={styles.ctaTitle}>Your brand next?</span>
               <span className={styles.ctaLink}>Request a quote →</span>
