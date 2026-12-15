@@ -32,22 +32,22 @@ export default function HomeNavbar() {
         boxShadow: v1.shadow.soft,
       }}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-6 xl:grid xl:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-10">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-6 xl:grid xl:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-6 xl:px-10">
         <Link
           href="/"
           aria-label="Trishala Laminates home"
-          className="relative block h-[52px] w-[11.75rem] justify-self-start lg:h-14 lg:w-[13.25rem]"
+          className="relative block h-[52px] w-[11.75rem] flex-none justify-self-start lg:h-11 lg:w-[9.5rem] xl:h-14 xl:w-[13.25rem]"
         >
           <NavLogo />
         </Link>
 
         <nav
-          className="hidden items-center justify-center gap-7 xl:flex 2xl:gap-10"
+          className="hidden items-center justify-center gap-3.5 lg:flex xl:gap-7 2xl:gap-10"
           aria-label="Primary"
         >
           <Link
             href="/"
-            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
             style={{ color: v1.ink.navy }}
           >
             Home
@@ -57,28 +57,28 @@ export default function HomeNavbar() {
           <InfrastructureDropdown />
           <Link
             href={qualityHref}
-            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
             style={{ color: v1.ink.navy }}
           >
             Quality
           </Link>
           <Link
             href={sustainablePracticesHref}
-            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
             style={{ color: v1.ink.navy }}
           >
             Sustainability
           </Link>
           <Link
             href={contactHref}
-            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
             style={{ color: v1.ink.navy }}
           >
             Contact
           </Link>
           <Link
             href="/faq"
-            className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+            className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
             style={{ color: v1.ink.navy }}
           >
             FAQ
@@ -88,17 +88,18 @@ export default function HomeNavbar() {
         <div className="flex items-center justify-self-end gap-3 lg:justify-self-end">
           <Link
             href="/check-fit"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-bold text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px lg:px-4 lg:text-[14px]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-bold lg:px-3 xl:px-4 text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px xl:text-[14px]"
             style={{ background: v1.green.primary }}
           >
             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            Check Your Fit
+            <span className="lg:hidden xl:inline">Check Your Fit</span>
+            <span className="hidden lg:inline xl:hidden">Check Fit</span>
           </Link>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center xl:hidden"
+            className="flex h-10 w-10 items-center justify-center lg:hidden"
             style={{ color: v1.ink.navy }}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -125,7 +126,7 @@ export default function HomeNavbar() {
 
       {mobileOpen ? (
         <nav
-          className="px-6 py-4 xl:hidden"
+          className="px-6 py-4 lg:hidden"
           style={{
             background: v1.canvas,
             boxShadow: v1.shadow.nav,

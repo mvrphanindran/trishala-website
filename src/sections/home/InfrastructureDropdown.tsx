@@ -195,7 +195,7 @@ export default function InfrastructureDropdown() {
       <div className="flex items-center gap-1">
         <Link
           href={infrastructureHref}
-          className="py-2 text-[15px] font-medium tracking-tight transition-colors hover:text-[#00B140]"
+          className="py-2 text-[13.5px] font-medium tracking-tight xl:text-[15px] transition-colors hover:text-[#00B140]"
           style={{ color: open ? v1.green.primary : v1.ink.navy }}
           onClick={close}
         >
