@@ -280,6 +280,13 @@ export default function FitChecker() {
               {belowMin ? ", which is below the minimum." : "."}
             </span>
           ) : null}
+          {isPouch && effUnit === "kg" && typed > 0 ? (
+            <span className={styles.minNoteCalc}>
+              {fmt(typed)} kg makes about{" "}
+              <strong>{fmt(Math.floor((typed * 1000) / gramsPerPouch(format, w, l) / 100) * 100)} pouches</strong> of this size
+              {belowMin ? ", which is below the minimum." : "."}
+            </span>
+          ) : null}
         </p>
         <p className={styles.hint}>Tap any green word or the quantity to change it.</p>
       </div>
