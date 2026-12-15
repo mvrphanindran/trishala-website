@@ -89,6 +89,9 @@ export default function SiteFooter() {
               <Link href="/faq" className="hover:text-[#00B140]">
                 FAQ
               </Link>
+              <Link href="/check-moq" className="hover:text-[#00B140]">
+                MOQ Calculator
+              </Link>
               <Link href="/guides" className="hover:text-[#00B140]">
                 Packaging Guides
               </Link>

@@ -73,6 +73,9 @@ export default function FaqPage() {
             <Link href="/contact" className="rounded-full px-5 py-2.5 text-sm font-bold text-white" style={{ background: v1.green.primary }}>
               Request a quote
             </Link>
+            <Link href="/check-moq" className="rounded-full border border-white/30 px-5 py-2.5 text-sm font-bold text-white">
+              Check your minimum order
+            </Link>
             <Link href="/guides" className="rounded-full border border-white/30 px-5 py-2.5 text-sm font-bold text-white">
               Read our packaging guides
             </Link>

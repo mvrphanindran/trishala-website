@@ -76,7 +76,7 @@ export const faqGroups: readonly FaqGroup[] = [
       },
       {
         q: "What is the minimum order quantity?",
-        a: "Our minimum order quantity starts from 350 kg. Beyond that, the exact minimum depends on the pack size, number of print colours, laminate structure and format (roll or pouch). Share your requirement with us for a specific quote.",
+        a: "Our minimum order quantity starts from 350 kg. Beyond that, the exact minimum depends on the pack size, number of print colours, laminate structure and format (roll or pouch). Use the MOQ calculator at trishalalaminates.in/check-moq to see the minimum number of pouches for your size, or share your requirement with us for a specific quote.",
       },
       {
         q: "Which packaging format should I choose: rolls or pouches?",

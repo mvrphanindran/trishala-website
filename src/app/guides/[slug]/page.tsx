@@ -120,13 +120,18 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <p className="mt-2 text-sm text-white/80">
             Share your product, pack size and shelf-life target and we&apos;ll recommend a structure and format.
           </p>
-          <Link
-            href="/contact"
-            className="mt-5 inline-flex rounded-full px-5 py-2.5 text-sm font-bold text-white"
-            style={{ background: v1.green.primary }}
-          >
-            Request a quote
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex rounded-full px-5 py-2.5 text-sm font-bold text-white"
+              style={{ background: v1.green.primary }}
+            >
+              Request a quote
+            </Link>
+            <Link href="/check-moq" className="inline-flex rounded-full border border-white/30 px-5 py-2.5 text-sm font-bold text-white">
+              Check your minimum order
+            </Link>
+          </div>
         </div>
 
         <nav aria-label="Related pages" className="mt-10">

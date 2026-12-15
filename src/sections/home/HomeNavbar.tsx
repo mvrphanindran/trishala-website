@@ -87,14 +87,14 @@ export default function HomeNavbar() {
 
         <div className="flex flex-none items-center justify-self-end gap-1.5 sm:gap-3 lg:justify-self-end">
           <Link
-            href="/check-fit"
+            href="/check-moq"
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[12.5px] font-bold sm:px-3.5 sm:text-[13px] lg:px-3 xl:px-4 text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px xl:text-[14px]"
             style={{ background: v1.green.primary }}
           >
             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            Check Fit
+            Check MOQ
           </Link>
           <button
             type="button"
@@ -194,12 +194,12 @@ export default function HomeNavbar() {
             </li>
             <li>
               <Link
-                href="/check-fit"
+                href="/check-moq"
                 className="block py-2.5 text-[15px] font-bold transition-colors hover:text-[#00B140]"
                 style={{ color: v1.green.primary }}
                 onClick={() => setMobileOpen(false)}
               >
-                Check Fit
+                Check MOQ
               </Link>
             </li>
             <li className="pt-2">

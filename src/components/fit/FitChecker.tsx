@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import { v1 } from "@/lib/v1-tokens";
+import { FORMATS, LIMITS, MOQ_KG, SIZES, fmt, gramsPerPouch, minQtyFor, type FormatKey, type Unit } from "@/lib/moq";
 import styles from "./FitChecker.module.css";
 
 /**
@@ -16,22 +17,6 @@ import styles from "./FitChecker.module.css";
  * approximate and labelled as such.
  */
 const EMAIL = "naman@trishalalaminates.in";
-const MOQ_KG = 350;
-const LIMITS = { pouchW: [80, 300], pouchL: [100, 450], rollW: [100, 1300], colours: 9 } as const;
-/** Grams of laminate per m² per micron (average of PET ~1.39 and PE ~0.92 layers). */
-const G_PER_M2_PER_MICRON = 1.05;
-
-type FormatKey = "rolls" | "standup" | "zipper" | "pillow" | "centre" | "gusset" | "spout";
-const FORMATS: Record<FormatKey, { label: string; microns: number; pouch: boolean }> = {
-  rolls: { label: "printed laminate rolls", microns: 70, pouch: false },
-  standup: { label: "stand-up pouches", microns: 100, pouch: true },
-  zipper: { label: "zipper pouches", microns: 110, pouch: true },
-  pillow: { label: "pillow pouches", microns: 60, pouch: true },
-  centre: { label: "centre-seal pouches", microns: 70, pouch: true },
-  gusset: { label: "gusset pouches", microns: 100, pouch: true },
-  spout: { label: "spout pouches", microns: 120, pouch: true },
-};
-
 type ProductKey = "spices" | "snacks" | "foods" | "frozen" | "agri" | "tea" | "pet" | "household" | "other";
 const PRODUCTS: Record<ProductKey, { label: string; structure: string; href: string }> = {
   spices: { label: "spices & masalas", structure: "PET / MET PET / PE", href: "/industries/spices-and-seasonings" },
@@ -45,36 +30,12 @@ const PRODUCTS: Record<ProductKey, { label: string; structure: string; href: str
   other: { label: "another product", structure: "to be recommended by our team", href: "/packaging-solutions" },
 };
 
-const SIZES = [
-  { key: "50", label: "50 g", w: 100, l: 150 },
-  { key: "100", label: "100 g", w: 120, l: 180 },
-  { key: "250", label: "250 g", w: 150, l: 230 },
-  { key: "500", label: "500 g", w: 190, l: 280 },
-  { key: "1000", label: "1 kg", w: 230, l: 330 },
-  { key: "custom", label: "custom size", w: 0, l: 0 },
-] as const;
-
 /** Our rotogravure lines print up to 9 colours; 0 means plain, unprinted film. */
 const colourLabel = (n: number) => (n === 0 ? "plain (unprinted)" : `printed in ${n} colour${n === 1 ? "" : "s"}`);
 const COLOUR_OPTIONS = Array.from({ length: 10 }, (_, n) => [String(n), colourLabel(n)] as [string, string]);
 
 const ROLL_WIDTHS = [300, 450, 600, 800, 1000, 1300] as const;
 const FREQ = ["one time", "every month", "every quarter"] as const;
-type Unit = "pieces" | "kg";
-
-const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
-
-/** Estimated grams of laminate in one pouch: two faces plus about 15% for seals, gussets and trim. */
-const gramsPerPouch = (format: FormatKey, w: number, l: number) =>
-  ((2 * w * l) / 1e6) * FORMATS[format].microns * G_PER_M2_PER_MICRON * 1.15;
-
-/** Smallest order (in the chosen unit) that reaches the 350 kg MOQ, pieces rounded up to the next 1,000. */
-const minQtyFor = (format: FormatKey, w: number, l: number, unit: Unit) => {
-  if (unit === "kg" || !FORMATS[format].pouch) return MOQ_KG;
-  const g = gramsPerPouch(format, w, l);
-  return g > 0 ? Math.ceil((MOQ_KG * 1000) / g / 1000) * 1000 : 0;
-};
-
 type Verdict = { level: "yes" | "pending" | "no"; title: string; lines: string[] };
 
 export default function FitChecker() {
@@ -186,7 +147,7 @@ export default function FitChecker() {
       `Company: ${company || "-"}`,
       `Phone: ${phone}`,
       "",
-      "Sent from trishalalaminates.in/check-fit",
+      "Sent from trishalalaminates.in/check-moq",
     ].join("\n");
     const subject = `Packaging requirement: ${format ? FORMATS[format].label : "packaging"} for ${product ? PRODUCTS[product].label : "a product"}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -348,10 +309,17 @@ export default function FitChecker() {
               ))}
             </ul>
           ) : null}
-          {result.level === "yes" && product ? (
-            <Link href={PRODUCTS[product].href} className={styles.resultLink}>
-              See our {PRODUCTS[product].label} packaging →
-            </Link>
+          {result.level === "yes" ? (
+            <div className={styles.resultActions}>
+              <a href="#fit-check" className={styles.resultCta}>
+                Send this requirement for a quote ↓
+              </a>
+              {product ? (
+                <Link href={PRODUCTS[product].href} className={styles.resultLink}>
+                  See our {PRODUCTS[product].label} packaging →
+                </Link>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </div>

@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/sustainable-practices", 0.6),
     page("/contact", 0.8),
     page("/faq", 0.8),
+    page("/check-moq", 0.8),
     page("/guides", 0.7),
     ...guides.map((g) => page(`/guides/${g.slug}`, 0.7)),
     ...getPackagingApplicationItems().map((item) =>
