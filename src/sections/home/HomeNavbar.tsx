@@ -32,11 +32,11 @@ export default function HomeNavbar() {
         boxShadow: v1.shadow.soft,
       }}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-6 xl:grid xl:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-6 xl:px-10">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 xl:grid xl:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-6 xl:px-10">
         <Link
           href="/"
           aria-label="Trishala Laminates home"
-          className="relative block h-[52px] w-[11.75rem] flex-none justify-self-start lg:h-11 lg:w-[9.5rem] xl:h-14 xl:w-[13.25rem]"
+          className="relative block h-[40px] w-[8.25rem] flex-none justify-self-start min-[380px]:h-[46px] min-[380px]:w-[9.75rem] sm:h-[52px] sm:w-[11.75rem] lg:h-11 lg:w-[9.5rem] xl:h-14 xl:w-[13.25rem]"
         >
           <NavLogo />
         </Link>
@@ -85,10 +85,10 @@ export default function HomeNavbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center justify-self-end gap-3 lg:justify-self-end">
+        <div className="flex flex-none items-center justify-self-end gap-1.5 sm:gap-3 lg:justify-self-end">
           <Link
             href="/check-fit"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-bold lg:px-3 xl:px-4 text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px xl:text-[14px]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[12.5px] font-bold sm:px-3.5 sm:text-[13px] lg:px-3 xl:px-4 text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px xl:text-[14px]"
             style={{ background: v1.green.primary }}
           >
             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
