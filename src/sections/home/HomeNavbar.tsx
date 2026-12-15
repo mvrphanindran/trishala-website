@@ -32,7 +32,7 @@ export default function HomeNavbar() {
         boxShadow: v1.shadow.soft,
       }}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-6 lg:grid lg:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-10">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-6 xl:grid xl:grid-cols-[minmax(140px,1fr)_auto_minmax(140px,1fr)] lg:h-[80px] lg:px-10">
         <Link
           href="/"
           aria-label="Trishala Laminates home"
@@ -42,7 +42,7 @@ export default function HomeNavbar() {
         </Link>
 
         <nav
-          className="hidden items-center justify-center gap-8 lg:flex xl:gap-10"
+          className="hidden items-center justify-center gap-7 xl:flex 2xl:gap-10"
           aria-label="Primary"
         >
           <Link
@@ -86,9 +86,19 @@ export default function HomeNavbar() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-3 lg:justify-self-end">
+          <Link
+            href="/check-fit"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-bold text-white shadow-[0_6px_18px_rgba(0,177,64,0.28)] transition-transform hover:-translate-y-px lg:px-4 lg:text-[14px]"
+            style={{ background: v1.green.primary }}
+          >
+            <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Check Your Fit
+          </Link>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center lg:hidden"
+            className="flex h-10 w-10 items-center justify-center xl:hidden"
             style={{ color: v1.ink.navy }}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -115,7 +125,7 @@ export default function HomeNavbar() {
 
       {mobileOpen ? (
         <nav
-          className="px-6 py-4 lg:hidden"
+          className="px-6 py-4 xl:hidden"
           style={{
             background: v1.canvas,
             boxShadow: v1.shadow.nav,
@@ -180,6 +190,16 @@ export default function HomeNavbar() {
                 onClick={() => setMobileOpen(false)}
               >
                 FAQ
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/check-fit"
+                className="block py-2.5 text-[15px] font-bold transition-colors hover:text-[#00B140]"
+                style={{ color: v1.green.primary }}
+                onClick={() => setMobileOpen(false)}
+              >
+                Check Your Fit
               </Link>
             </li>
             <li className="pt-2">
