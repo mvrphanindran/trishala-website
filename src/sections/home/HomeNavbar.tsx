@@ -94,8 +94,7 @@ export default function HomeNavbar() {
             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            <span className="lg:hidden xl:inline">Check Your Fit</span>
-            <span className="hidden lg:inline xl:hidden">Check Fit</span>
+            Check Fit
           </Link>
           <button
             type="button"
@@ -200,7 +199,7 @@ export default function HomeNavbar() {
                 style={{ color: v1.green.primary }}
                 onClick={() => setMobileOpen(false)}
               >
-                Check Your Fit
+                Check Fit
               </Link>
             </li>
             <li className="pt-2">
