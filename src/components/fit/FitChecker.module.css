@@ -375,3 +375,23 @@ button.blankText {
 
 .menu { display: block; }
 .option { width: 100%; }
+
+/* Empty blanks: a muted prompt on a dashed line, so they read as blanks to fill. */
+.blankEmpty {
+  color: #8c97a8 !important;
+  font-weight: 600 !important;
+  border-bottom-style: dashed !important;
+  border-bottom-color: #b9c2cf !important;
+}
+.blankEmpty .caret {
+  color: #00a33b;
+}
+.qty::placeholder {
+  color: #8c97a8;
+  font-weight: 600;
+}
+.qty:placeholder-shown {
+  border-bottom-style: dashed;
+  border-bottom-color: #b9c2cf;
+  background: transparent;
+}

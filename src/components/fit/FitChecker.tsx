@@ -8,8 +8,8 @@ import styles from "./FitChecker.module.css";
 /**
  * "Can Trishala make your packaging?" checker.
  *
- * One fill-in-the-blanks sentence with sensible defaults; the answer updates
- * live underneath. Limits mirror the published capabilities (infrastructure
+ * One fill-in-the-blanks sentence; every blank starts empty and the answer
+ * updates live underneath. Limits mirror the published capabilities (infrastructure
  * page): MOQ from 350 kg, pouches 80 to 300 mm wide and 100 to 450 mm long,
  * film up to 1300 mm, up to 9 print colours. Weight estimates use typical
  * industry laminate thickness and an average laminate density, so they are
@@ -58,8 +58,9 @@ const SIZES = [
 const colourLabel = (n: number) => (n === 0 ? "plain (unprinted)" : `printed in ${n} colour${n === 1 ? "" : "s"}`);
 const COLOUR_OPTIONS = Array.from({ length: 10 }, (_, n) => [String(n), colourLabel(n)] as [string, string]);
 
-const ROLL_WIDTHS =[300, 450, 600, 800, 1000, 1300] as const;
+const ROLL_WIDTHS = [300, 450, 600, 800, 1000, 1300] as const;
 const FREQ = ["one time", "every month", "every quarter"] as const;
+type Unit = "pieces" | "kg";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
 
@@ -68,117 +69,118 @@ const gramsPerPouch = (format: FormatKey, w: number, l: number) =>
   ((2 * w * l) / 1e6) * FORMATS[format].microns * G_PER_M2_PER_MICRON * 1.15;
 
 /** Smallest order (in the chosen unit) that reaches the 350 kg MOQ, pieces rounded up to the next 1,000. */
-const minQtyFor = (format: FormatKey, w: number, l: number, unit: "pieces" | "kg") => {
+const minQtyFor = (format: FormatKey, w: number, l: number, unit: Unit) => {
   if (unit === "kg" || !FORMATS[format].pouch) return MOQ_KG;
   const g = gramsPerPouch(format, w, l);
   return g > 0 ? Math.ceil((MOQ_KG * 1000) / g / 1000) * 1000 : 0;
 };
 
-type Verdict = { level: "yes" | "almost" | "no"; title: string; lines: string[] };
+type Verdict = { level: "yes" | "pending" | "no"; title: string; lines: string[] };
 
 export default function FitChecker() {
-  const [format, setFormat] = useState<FormatKey>("standup");
-  const [product, setProduct] = useState<ProductKey>("spices");
-  const [size, setSize] = useState<string>("250");
-  const [customW, setCustomW] = useState(160);
-  const [customL, setCustomL] = useState(240);
-  const [rollW, setRollW] = useState<number>(600);
-  const [colours, setColours] = useState<number>(6);
-  const [qty, setQty] = useState<string>("0");
-  const [unit, setUnit] = useState<"pieces" | "kg">("pieces");
-  const [freq, setFreq] = useState<(typeof FREQ)[number]>("every month");
+  // Every blank starts empty: the visitor fills each one in.
+  const [format, setFormat] = useState<FormatKey | "">("");
+  const [product, setProduct] = useState<ProductKey | "">("");
+  const [size, setSize] = useState("");
+  const [customW, setCustomW] = useState(0);
+  const [customL, setCustomL] = useState(0);
+  const [rollW, setRollW] = useState("");
+  const [colours, setColours] = useState("");
+  const [qty, setQty] = useState("");
+  const [qtyFocused, setQtyFocused] = useState(false);
+  const [unit, setUnit] = useState<Unit>("pieces");
+  const [freq, setFreq] = useState("");
 
-  const isPouch = FORMATS[format].pouch;
-  const effUnit = isPouch ? unit : "kg";
-  const preset = SIZES.find((s) => s.key === size) ?? SIZES[2];
-  const w = size === "custom" ? customW : preset.w;
-  const l = size === "custom" ? customL : preset.l;
-  const minQty = minQtyFor(format, w, l, effUnit);
-  // `draft` is what the visitor is typing; the committed quantity never sits below the minimum.
-  const [draft, setDraft] = useState<string | null>(null);
-  const committed = Math.max(minQty, Number(qty) || 0);
-  const typed = draft === null ? committed : Number(draft) || 0;
-  const belowMin = draft !== null && typed < minQty;
-  const qtyNum = belowMin ? committed : typed;
-  const commitQty = () => {
-    if (draft !== null) setQty(String(Math.max(minQty, typed)));
-    setDraft(null);
-  };
+  const isPouch = format ? FORMATS[format].pouch : true;
+  const effUnit: Unit = isPouch ? unit : "kg";
+  const preset = SIZES.find((s) => s.key === size);
+  const w = size === "custom" ? customW : (preset?.w ?? 0);
+  const l = size === "custom" ? customL : (preset?.l ?? 0);
+  const sizeReady = isPouch ? Boolean(size) && w > 0 && l > 0 : Boolean(rollW);
+  const qtyNum = Number(qty) || 0;
+  const colourNum = colours === "" ? -1 : Number(colours);
 
-  const result = useMemo(() => {
-    const kg = effUnit === "kg" ? qtyNum : (qtyNum * gramsPerPouch(format, w, l)) / 1000;
+  // The minimum is known once the format (and, for pieces, the size) is chosen.
+  const minQty = format && (effUnit === "kg" || sizeReady) ? minQtyFor(format, w, l, effUnit) : null;
+  const gpp = format && isPouch && w > 0 && l > 0 ? gramsPerPouch(format, w, l) : 0;
+  const belowMin = minQty !== null && qtyNum > 0 && qtyNum < minQty;
+
+  const result = useMemo((): Verdict => {
+    const missing = [
+      !format && "packaging format",
+      !product && "product",
+      !sizeReady && (isPouch ? "pouch size" : "roll width"),
+      colourNum < 0 && "printing",
+      qtyNum <= 0 && "quantity",
+    ].filter(Boolean) as string[];
 
     const issues: string[] = [];
-    let hardNo = false;
-    if (isPouch && (w < LIMITS.pouchW[0] || w > LIMITS.pouchW[1])) {
-      hardNo = true;
+    if (format && isPouch && w > 0 && (w < LIMITS.pouchW[0] || w > LIMITS.pouchW[1])) {
       issues.push(
         w > LIMITS.pouchW[1]
           ? `A ${w} mm wide pouch is wider than our pouch line (up to ${LIMITS.pouchW[1]} mm). Printed laminate rolls go up to 1300 mm wide.`
           : `A ${w} mm wide pouch is narrower than our pouch line (from ${LIMITS.pouchW[0]} mm).`,
       );
     }
-    if (isPouch && (l < LIMITS.pouchL[0] || l > LIMITS.pouchL[1])) {
-      hardNo = true;
+    if (format && isPouch && l > 0 && (l < LIMITS.pouchL[0] || l > LIMITS.pouchL[1])) {
       issues.push(`Pouch length ${l} mm is outside our range of ${LIMITS.pouchL[0]} to ${LIMITS.pouchL[1]} mm.`);
     }
-    if (colours > LIMITS.colours) {
-      hardNo = true;
-      issues.push(`We print up to ${LIMITS.colours} colours.`);
-    }
 
-    let v: Verdict;
-    if (qtyNum <= 0) {
-      v = { level: "almost", title: "Add your quantity to see the answer.", lines: [] };
-    } else if (hardNo) {
-      v = { level: "no", title: "This size or spec is outside what we make.", lines: issues };
-    } else if (kg >= MOQ_KG) {
-      v = {
-        level: "yes",
-        title: "Yes, we can make this.",
-        lines: [
-          `${effUnit === "pieces" ? `About ${fmt(kg)} kg per order (estimate), ` : `${fmt(kg)} kg per order, `}above our ${MOQ_KG} kg minimum.`,
-          `Suggested laminate: ${PRODUCTS[product].structure}${isPouch ? `, around ${FORMATS[format].microns} microns` : ""}.`,
-          colours === 0
-            ? "Plain, unprinted: no printing cylinders needed."
-            : `${colours}-colour rotogravure printing is within our ${LIMITS.colours}-colour capability.`,
-        ],
-      };
-    } else {
-      v = {
+    if (issues.length) return { level: "no", title: "No, this size is outside what we make.", lines: issues };
+    if (belowMin && minQty !== null) {
+      return {
         level: "no",
-        title: `Below our minimum order: please order at least ${fmt(minQty)} ${effUnit}.`,
+        title: "No, we can't take this order: it is below our minimum order quantity.",
         lines: [
           effUnit === "pieces"
-            ? `At this size, ${fmt(minQty)} pieces make up our ${MOQ_KG} kg minimum order (estimate).`
-            : `Our minimum order is ${MOQ_KG} kg.`,
+            ? `${fmt(qtyNum)} pieces make only about ${fmt((qtyNum * gpp) / 1000)} kg. At this size the minimum is ${fmt(minQty)} pieces (${MOQ_KG} kg).`
+            : `${fmt(qtyNum)} kg is below our minimum order of ${MOQ_KG} kg.`,
           "Raise the quantity, or combine sizes or months into one order, to continue.",
         ],
       };
     }
-    return { v, kg };
-  }, [format, product, w, l, colours, qtyNum, effUnit, isPouch, minQty]);
+    if (missing.length) {
+      return { level: "pending", title: "Fill in the blanks to see if we can make it.", lines: [`Still to fill: ${missing.join(", ")}.`] };
+    }
 
-  const sentence = `I need ${FORMATS[format].label} for ${PRODUCTS[product].label}, ${
-    isPouch ? `size ${size === "custom" ? "" : `${preset.label} (`}${w} x ${l} mm${size === "custom" ? "" : ")"}` : `roll width ${rollW} mm`
-  }, ${colourLabel(colours)}, about ${fmt(qtyNum)} ${effUnit} per order, ${freq}.`;
+    const kg = effUnit === "kg" ? qtyNum : (qtyNum * gpp) / 1000;
+    return {
+      level: "yes",
+      title: "Yes, we can make this.",
+      lines: [
+        `${effUnit === "pieces" ? `About ${fmt(kg)} kg per order (estimate), ` : `${fmt(kg)} kg per order, `}above our ${MOQ_KG} kg minimum.`,
+        `Suggested laminate: ${PRODUCTS[product as ProductKey].structure}${isPouch ? `, around ${FORMATS[format as FormatKey].microns} microns` : ""}.`,
+        colourNum === 0
+          ? "Plain, unprinted: no printing cylinders needed."
+          : `${colourNum}-colour rotogravure printing is within our ${LIMITS.colours}-colour capability.`,
+      ],
+    };
+  }, [format, product, sizeReady, isPouch, colourNum, qtyNum, w, l, belowMin, minQty, effUnit, gpp]);
+
+  const sizeText = isPouch
+    ? `size ${size === "custom" ? `${w} x ${l} mm` : preset ? `${preset.label} (${preset.w} x ${preset.l} mm)` : "not given"}`
+    : `roll width ${rollW ? `${rollW} mm` : "not given"}`;
+  const sentence = `I need ${format ? FORMATS[format].label : "packaging"} for ${product ? PRODUCTS[product].label : "my product"}, ${sizeText}, ${
+    colourNum >= 0 ? colourLabel(colourNum) : "printing not given"
+  }, about ${fmt(qtyNum)} ${effUnit} per order, ${freq || "frequency not given"}.`;
 
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
   const phoneOk = phone.replace(/\D/g, "").length >= 10;
+  const canSend = phoneOk && result.level === "yes";
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!phoneOk || belowMin) return;
+    if (!canSend) return;
     const body = [
       "Hello Trishala team,",
       "",
       sentence,
       "",
-      `Website check result: ${result.v.title}`,
-      ...result.v.lines.map((x) => `- ${x}`),
+      `Website check result: ${result.title}`,
+      ...result.lines.map((x) => `- ${x}`),
       "",
       `Name: ${name || "-"}`,
       `Company: ${company || "-"}`,
@@ -186,109 +188,150 @@ export default function FitChecker() {
       "",
       "Sent from trishalalaminates.in/check-fit",
     ].join("\n");
-    const subject = `Packaging requirement: ${FORMATS[format].label} for ${PRODUCTS[product].label}`;
+    const subject = `Packaging requirement: ${format ? FORMATS[format].label : "packaging"} for ${product ? PRODUCTS[product].label : "a product"}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 
   const tone =
-    result.v.level === "yes"
+    result.level === "yes"
       ? { bg: "#ECF9F0", border: "#00B140", icon: "✓" }
-      : result.v.level === "almost"
-        ? { bg: "#FFF8E6", border: "#E0A800", icon: "!" }
+      : result.level === "pending"
+        ? { bg: "#F5F7FA", border: "#9AA5B8", icon: "?" }
         : { bg: "#FDEEEE", border: "#D64545", icon: "×" };
 
+  const sendLabel =
+    result.level === "pending"
+      ? "Fill in the blanks above to send"
+      : result.level === "no"
+        ? belowMin && minQty !== null
+          ? `Minimum order is ${fmt(minQty)} ${effUnit}`
+          : "This size is outside what we make"
+        : phoneOk
+          ? "Send requirement by email"
+          : "Enter your phone number to send";
+
   return (
-    <div className="mx-auto max-w-[980px]">
+    <div className="mx-auto max-w-[1380px]">
       {/* The sentence */}
       <div className={styles.sentenceCard}>
         <p className={styles.sentence}>
           I need{" "}
-          <Blank label="Packaging format" value={format} onChange={(x) => {
-              if (FORMATS[x as FormatKey].pouch !== isPouch) setQty("0"); // pieces and kg are not comparable
-              setFormat(x as FormatKey);
-            }} options={Object.entries(FORMATS).map(([k, f]) => [k, f.label])} />{" "}
+          <Blank
+            label="Packaging format"
+            placeholder="choose format"
+            value={format}
+            onChange={(x) => {
+              const next = x as FormatKey;
+              if (format && FORMATS[next].pouch !== isPouch) setQty(""); // pieces and kg are not comparable
+              setFormat(next);
+            }}
+            options={Object.entries(FORMATS).map(([k, f]) => [k, f.label])}
+          />{" "}
           for{" "}
-          <Blank label="Product" value={product} onChange={(x) => setProduct(x as ProductKey)} options={Object.entries(PRODUCTS).map(([k, p]) => [k, p.label])} />
+          <Blank
+            label="Product"
+            placeholder="choose product"
+            value={product}
+            onChange={(x) => setProduct(x as ProductKey)}
+            options={Object.entries(PRODUCTS).map(([k, p]) => [k, p.label])}
+          />
           ,{" "}
           {isPouch ? (
             <>
               size{" "}
               <Blank
                 label="Pouch size"
+                placeholder="choose size"
                 value={size}
-                onChange={(x) => {
-                  setSize(x);
-                }}
+                onChange={setSize}
                 options={SIZES.map((s) => [s.key, s.key === "custom" ? "custom size" : `${s.label} (${s.w} x ${s.l} mm)`])}
               />
               {size === "custom" ? (
                 <>
                   {" "}
-                  <NumberBlank label="Width in mm" value={customW} onChange={setCustomW} width="4.2ch" /> x{" "}
-                  <NumberBlank label="Length in mm" value={customL} onChange={setCustomL} width="4.2ch" /> mm
+                  <NumberBlank label="Width in mm" placeholder="width" value={customW} onChange={setCustomW} /> x{" "}
+                  <NumberBlank label="Length in mm" placeholder="length" value={customL} onChange={setCustomL} /> mm
                 </>
               ) : null}
             </>
           ) : (
             <>
               roll width{" "}
-              <Blank label="Roll width" value={String(rollW)} onChange={(x) => setRollW(Number(x))} options={ROLL_WIDTHS.map((r) => [String(r), `${r} mm`])} />
+              <Blank
+                label="Roll width"
+                placeholder="choose width"
+                value={rollW}
+                onChange={setRollW}
+                options={ROLL_WIDTHS.map((r) => [String(r), `${r} mm`])}
+              />
             </>
           )}
           ,{" "}
-          <Blank label="Printing" value={String(colours)} onChange={(x) => setColours(Number(x))} options={COLOUR_OPTIONS} />
+          <Blank label="Printing" placeholder="choose printing" value={colours} onChange={setColours} options={COLOUR_OPTIONS} />
           , about{" "}
           <span className={styles.qtyWrap}>
             <input
-              aria-label={`Quantity per order, minimum ${fmt(minQty)} ${effUnit}`}
+              aria-label={`Quantity per order${minQty !== null ? `, minimum ${fmt(minQty)} ${effUnit}` : ""}`}
               inputMode="numeric"
+              placeholder={minQty !== null ? `min ${fmt(minQty)}` : "quantity"}
               className={`${styles.qty} ${belowMin ? styles.qtyLow : ""}`}
-              value={draft ?? fmt(committed)}
-              onFocus={(e) => {
-                setDraft(String(committed));
-                requestAnimationFrame(() => e.target.select());
-              }}
-              onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ""))}
-              onBlur={commitQty}
+              value={qtyFocused ? qty : qty ? fmt(qtyNum) : ""}
+              onFocus={() => setQtyFocused(true)}
+              onBlur={() => setQtyFocused(false)}
+              onChange={(e) => setQty(e.target.value.replace(/[^\d]/g, "").slice(0, 9))}
               onKeyDown={(e) => {
                 if (e.key === "Enter") e.currentTarget.blur();
               }}
-              style={{ width: `${Math.max(4, (draft ?? fmt(committed)).length + 1)}ch` }}
+              style={{ width: `${Math.max(7, (qty ? fmt(qtyNum) : minQty !== null ? `min ${fmt(minQty)}` : "quantity").length + 1)}ch` }}
             />
           </span>{" "}
           {isPouch ? (
-            <Blank label="Unit" value={unit} onChange={(x) => {
-                setUnit(x as "pieces" | "kg");
-                setQty("0");
-              }} options={[["pieces", "pieces"], ["kg", "kg"]]} />
+            <Blank
+              label="Unit"
+              value={unit}
+              onChange={(x) => {
+                setUnit(x as Unit);
+                setQty("");
+              }}
+              options={[
+                ["pieces", "pieces"],
+                ["kg", "kg"],
+              ]}
+            />
           ) : (
             <span className={styles.fixed}>kg</span>
           )}{" "}
           per order,{" "}
-          <Blank label="How often" value={freq} onChange={(x) => setFreq(x as (typeof FREQ)[number])} options={FREQ.map((f) => [f, f])} />.
+          <Blank label="How often" placeholder="how often" value={freq} onChange={setFreq} options={FREQ.map((f) => [f, f])} />.
         </p>
+
         <p className={`${styles.minNote} ${belowMin ? styles.minNoteLow : ""}`} aria-live="polite">
-          {belowMin ? "Too low: enter " : "Enter "}
-          <strong>
-            {fmt(minQty)} {effUnit} or more
-          </strong>{" "}
-          to meet our minimum order quantity{effUnit === "pieces" ? ` of ${MOQ_KG} kg for this size` : ""}.
-          {effUnit === "pieces" && typed > 0 ? (
-            <span className={styles.minNoteCalc}>
-              {fmt(typed)} pieces make about <strong>{fmt((typed * gramsPerPouch(format, w, l)) / 1000)} kg</strong> per order
-              {belowMin ? ", which is below the minimum." : "."}
-            </span>
-          ) : null}
-          {isPouch && effUnit === "kg" && typed > 0 ? (
-            <span className={styles.minNoteCalc}>
-              {fmt(typed)} kg makes about{" "}
-              <strong>{fmt(Math.floor((typed * 1000) / gramsPerPouch(format, w, l) / 100) * 100)} pouches</strong> of this size
-              {belowMin ? ", which is below the minimum." : "."}
-            </span>
-          ) : null}
+          {minQty === null ? (
+            <>Choose the format and size to see our minimum order for it.</>
+          ) : (
+            <>
+              {belowMin ? "Too low: enter " : "Enter "}
+              <strong>
+                {fmt(minQty)} {effUnit} or more
+              </strong>{" "}
+              to meet our minimum order quantity{effUnit === "pieces" ? ` of ${MOQ_KG} kg for this size` : ""}.
+              {qtyNum > 0 && effUnit === "pieces" && gpp > 0 ? (
+                <span className={styles.minNoteCalc}>
+                  {fmt(qtyNum)} pieces make about <strong>{fmt((qtyNum * gpp) / 1000)} kg</strong> per order
+                  {belowMin ? ", which is below the minimum." : "."}
+                </span>
+              ) : null}
+              {qtyNum > 0 && effUnit === "kg" && gpp > 0 ? (
+                <span className={styles.minNoteCalc}>
+                  {fmt(qtyNum)} kg makes about <strong>{fmt(Math.floor((qtyNum * 1000) / gpp / 100) * 100)} pouches</strong> of this size
+                  {belowMin ? ", which is below the minimum." : "."}
+                </span>
+              ) : null}
+            </>
+          )}
         </p>
-        <p className={styles.hint}>Tap any green word or the quantity to change it.</p>
+        <p className={styles.hint}>Tap the arrow on each blank to choose, and type your quantity.</p>
       </div>
 
       {/* Live answer */}
@@ -297,15 +340,15 @@ export default function FitChecker() {
           {tone.icon}
         </span>
         <div>
-          <p className={styles.resultTitle}>{result.v.title}</p>
-          {result.v.lines.length ? (
+          <p className={styles.resultTitle}>{result.title}</p>
+          {result.lines.length ? (
             <ul className={styles.resultList}>
-              {result.v.lines.map((x) => (
+              {result.lines.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
           ) : null}
-          {result.v.level === "yes" ? (
+          {result.level === "yes" && product ? (
             <Link href={PRODUCTS[product].href} className={styles.resultLink}>
               See our {PRODUCTS[product].label} packaging →
             </Link>
@@ -331,8 +374,8 @@ export default function FitChecker() {
             <input autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
           </label>
         </div>
-        <button type="submit" className={styles.send} disabled={!phoneOk || belowMin} style={{ background: v1.green.primary }}>
-          {belowMin ? `Minimum order is ${fmt(minQty)} ${effUnit}` : phoneOk ? "Send requirement by email" : "Enter your phone number to send"}
+        <button type="submit" className={styles.send} disabled={!canSend} style={{ background: v1.green.primary }}>
+          {sendLabel}
         </button>
         {sent ? (
           <p className={styles.sentNote}>
@@ -352,11 +395,13 @@ export default function FitChecker() {
  */
 function Blank({
   label,
+  placeholder,
   value,
   onChange,
   options,
 }: {
   label: string;
+  placeholder?: string;
   value: string;
   onChange: (v: string) => void;
   options: readonly (readonly [string, string])[];
@@ -369,7 +414,8 @@ function Blank({
   const [active, setActive] = useState(0);
   const open = pos !== null;
   const selected = Math.max(0, options.findIndex(([k]) => k === value));
-  const current = options.find(([k]) => k === value)?.[1] ?? value;
+  const empty = value === "";
+  const current = empty ? (placeholder ?? "choose") : (options.find(([k]) => k === value)?.[1] ?? value);
 
   const openMenu = () => {
     const r = button.current!.getBoundingClientRect();
@@ -441,8 +487,8 @@ function Blank({
         ref={button}
         type="button"
         role="combobox"
-        className={`${styles.blankText} ${open ? styles.blankOpen : ""}`}
-        aria-label={`${label}: ${current}`}
+        className={`${styles.blankText} ${empty ? styles.blankEmpty : ""} ${open ? styles.blankOpen : ""}`}
+        aria-label={`${label}: ${empty ? "not chosen" : current}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -483,26 +529,24 @@ function Blank({
 
 function NumberBlank({
   label,
+  placeholder,
   value,
   onChange,
-  onBlur,
-  width,
 }: {
   label: string;
+  placeholder: string;
   value: number;
   onChange: (n: number) => void;
-  onBlur?: () => void;
-  width: string;
 }) {
   return (
     <input
       aria-label={label}
       inputMode="numeric"
+      placeholder={placeholder}
       className={styles.qty}
-      style={{ width }}
+      style={{ width: "6.5ch" }}
       value={value || ""}
-      onChange={(e) => onChange(Number(e.target.value.replace(/[^\d]/g, "")) || 0)}
-      onBlur={onBlur}
+      onChange={(e) => onChange(Number(e.target.value.replace(/[^\d]/g, "").slice(0, 4)) || 0)}
     />
   );
 }
